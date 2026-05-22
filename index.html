@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FleetTech Madagascar – Solutions Techniques Globales</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green: #00b050;
+  --green2: #008040;
+  --dark: #060d06;
+  --dark2: #0a120a;
+  --dark3: #0f1a0f;
+  --dark4: #162016;
+  --white: #ffffff;
+  --grey: rgba(255,255,255,0.55);
+  --grey2: rgba(255,255,255,0.07);
+  --border: rgba(255,255,255,0.07);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--dark);
+  color: var(--white);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--dark); }
+::-webkit-scrollbar-thumb { background: var(--green); border-radius: 2px; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 0 5%;
+  height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(6,13,6,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0,176,80,0.12);
+}
+
+.nav-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 26px; letter-spacing: 2px;
+  color: var(--white); text-decoration: none;
+}
+.nav-logo span { color: var(--green); }
+
+.nav-links {
+  display: flex; gap: 28px; list-style: none;
+}
+.nav-links a {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 600; font-size: 12px;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--grey); text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--green); }
+
+.nav-cta {
+  background: var(--green) !important;
+  color: var(--dark) !important;
+  padding: 7px 18px; border-radius: 3px;
+  font-weight: 700 !important;
+}
+
+.hamburger {
+  display: none; flex-direction: column;
+  gap: 5px; cursor: pointer; padding: 4px;
+}
+.hamburger span {
+  display: block; width: 22px; height: 2px;
+  background: var(--green); border-radius: 2px;
+}
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  padding: 130px 5% 80px;
+  display: flex; align-items: center;
+  position: relative; overflow: hidden;
+  background: linear-gradient(160deg, var(--dark) 60%, var(--dark3) 100%);
+}
+
+.hero-lines {
+  position: absolute; inset: 0; z-index: 0;
+  background-image:
+    linear-gradient(rgba(0,176,80,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,176,80,0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+.hero-glow {
+  position: absolute; top: 20%; right: 5%;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,176,80,0.06) 0%, transparent 65%);
+  z-index: 0;
+}
+
+.hero-content { position: relative; z-index: 1; max-width: 680px; }
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-bottom: 24px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 4px; text-transform: uppercase;
+  color: var(--green);
+  animation: fadeUp 0.6s ease both;
+}
+.hero-eyebrow::before {
+  content: '';
+  width: 24px; height: 1px;
+  background: var(--green);
+}
+
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(48px, 8vw, 88px);
+  line-height: 0.95; letter-spacing: 1px;
+  margin-bottom: 20px;
+  animation: fadeUp 0.6s 0.1s ease both;
+}
+.hero-title .accent { color: var(--green); display: block; }
+
+.hero-sub {
+  font-size: 15px; font-weight: 300;
+  color: var(--grey); line-height: 1.75;
+  max-width: 500px; margin-bottom: 36px;
+  animation: fadeUp 0.6s 0.2s ease both;
+}
+.hero-sub strong { color: var(--white); font-weight: 500; }
+
+.hero-btns {
+  display: flex; gap: 14px; flex-wrap: wrap;
+  animation: fadeUp 0.6s 0.3s ease both;
+}
+
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--green);
+  color: var(--dark);
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700; font-size: 13px;
+  letter-spacing: 2px; text-transform: uppercase;
+  padding: 13px 26px; border-radius: 3px;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s;
+}
+.btn-primary:hover { background: var(--green2); transform: translateY(-1px); }
+
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.15);
+  color: var(--white);
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 600; font-size: 13px;
+  letter-spacing: 2px; text-transform: uppercase;
+  padding: 13px 26px; border-radius: 3px;
+  text-decoration: none;
+  transition: border-color 0.2s, color 0.2s;
+}
+.btn-secondary:hover { border-color: var(--green); color: var(--green); }
+
+.hero-stats {
+  display: flex; gap: 36px; margin-top: 52px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+  animation: fadeUp 0.6s 0.4s ease both;
+}
+.stat-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 38px; color: var(--green); line-height: 1;
+}
+.stat-label {
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--grey); margin-top: 4px;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── SECTIONS ── */
+section { padding: 96px 5%; }
+
+.section-eyebrow {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 5px; text-transform: uppercase;
+  color: var(--green); margin-bottom: 10px;
+}
+.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(34px, 4.5vw, 52px);
+  letter-spacing: 1px; line-height: 1;
+  margin-bottom: 14px;
+}
+.section-desc {
+  font-size: 14px; font-weight: 300;
+  color: var(--grey); line-height: 1.75;
+  max-width: 500px; margin-bottom: 48px;
+}
+
+/* ── EXPERTISE ── */
+#expertise { background: var(--dark2); }
+
+.expertise-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 6px; overflow: hidden;
+}
+
+.expertise-card {
+  background: var(--dark2);
+  padding: 32px 28px;
+  position: relative; overflow: hidden;
+  transition: background 0.3s;
+}
+.expertise-card::after {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--green), var(--green2));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.3s;
+}
+.expertise-card:hover { background: var(--dark3); }
+.expertise-card:hover::after { transform: scaleX(1); }
+
+.exp-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 44px; color: rgba(0,176,80,0.1);
+  line-height: 1; margin-bottom: 12px;
+  transition: color 0.3s;
+}
+.expertise-card:hover .exp-num { color: rgba(0,176,80,0.2); }
+
+.exp-icon { font-size: 26px; margin-bottom: 14px; display: block; }
+
+.exp-title {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 16px; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase;
+  margin-bottom: 8px; color: var(--white);
+}
+.exp-desc {
+  font-size: 13px; font-weight: 300;
+  color: var(--grey); line-height: 1.65;
+}
+
+/* Carte pleine largeur */
+.expertise-card.full { grid-column: span 3; display: flex; gap: 24px; align-items: flex-start; }
+.expertise-card.full .exp-num { font-size: 60px; flex-shrink: 0; margin-bottom: 0; }
+
+/* ── À PROPOS ── */
+#about {
+  background: var(--dark);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 72px; align-items: center;
+}
+
+.about-card {
+  background: var(--dark2);
+  border: 1px solid var(--border);
+  border-radius: 6px; padding: 36px;
+  position: relative; overflow: hidden;
+}
+.about-card::before {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--green), var(--green2));
+}
+
+.about-avatar {
+  width: 64px; height: 64px;
+  background: linear-gradient(135deg, var(--green), var(--green2));
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px; margin-bottom: 18px;
+  box-shadow: 0 6px 20px rgba(0,176,80,0.25);
+}
+
+.about-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px; letter-spacing: 2px; margin-bottom: 4px;
+}
+.about-role {
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: var(--green); margin-bottom: 18px;
+}
+.about-bio {
+  font-size: 13px; font-weight: 300;
+  color: var(--grey); line-height: 1.7; margin-bottom: 20px;
+}
+
+.skills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 20px; }
+.skill {
+  background: rgba(0,176,80,0.07);
+  border: 1px solid rgba(0,176,80,0.18);
+  border-radius: 3px; padding: 4px 10px;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 1px; text-transform: uppercase;
+  color: var(--green);
+}
+
+.xp-box {
+  background: rgba(0,176,80,0.05);
+  border-radius: 4px; padding: 14px 18px;
+  display: flex; align-items: center; gap: 14px;
+}
+.xp-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 36px; color: var(--green); line-height: 1; flex-shrink: 0;
+}
+.xp-text { font-size: 12px; color: var(--grey); line-height: 1.5; }
+.xp-text strong { display: block; color: var(--white); font-size: 13px; }
+
+.about-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.about-list li {
+  display: flex; gap: 10px;
+  font-size: 13.5px; color: var(--grey); line-height: 1.55;
+}
+.about-list li::before {
+  content: '▸'; color: var(--green);
+  font-size: 11px; margin-top: 3px; flex-shrink: 0;
+}
+.about-list li strong { color: var(--white); }
+
+/* ── GALERIE ── */
+#galerie { background: var(--dark2); }
+
+.gallery-header {
+  display: flex; justify-content: space-between;
+  align-items: flex-end; flex-wrap: wrap; gap: 16px;
+  margin-bottom: 32px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 200px 200px;
+  gap: 10px;
+}
+
+.g-item {
+  border-radius: 4px; overflow: hidden;
+  position: relative;
+  background: var(--dark3);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 0.3s;
+}
+.g-item:hover { transform: scale(1.02); z-index: 2; }
+.g-item.wide { grid-column: span 2; }
+
+.g-placeholder {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 10px; height: 100%; width: 100%;
+  color: rgba(255,255,255,0.18);
+  text-align: center; padding: 20px;
+}
+.g-placeholder .ico { font-size: 32px; opacity: 0.35; }
+.g-placeholder .lbl {
+  font-size: 11px; letter-spacing: 1px;
+  text-transform: uppercase; font-weight: 600;
+}
+
+.g-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,176,80,0.75) 0%, transparent 55%);
+  opacity: 0; transition: opacity 0.3s;
+  display: flex; align-items: flex-end; padding: 16px;
+}
+.g-item:hover .g-overlay { opacity: 1; }
+.g-overlay span {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700; font-size: 13px;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--dark);
+}
+
+/* ── DEVIS ── */
+#devis { background: var(--dark); }
+
+.devis-wrap {
+  display: grid; grid-template-columns: 1.2fr 1fr;
+  gap: 52px; align-items: start;
+}
+
+.devis-form {
+  background: var(--dark2);
+  border: 1px solid var(--border);
+  border-radius: 6px; padding: 36px;
+}
+
+.form-row { margin-bottom: 18px; }
+.form-row label {
+  display: block;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: var(--grey); margin-bottom: 7px;
+}
+.form-row input,
+.form-row textarea,
+.form-row select {
+  width: 100%;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 3px;
+  padding: 11px 14px;
+  color: var(--white);
+  font-family: 'Inter', sans-serif; font-size: 13.5px;
+  transition: border-color 0.2s; outline: none; appearance: none;
+}
+.form-row input:focus,
+.form-row textarea:focus,
+.form-row select:focus { border-color: var(--green); }
+.form-row textarea { height: 100px; resize: vertical; }
+.form-row select option { background: var(--dark2); }
+
+.form-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+.btn-send {
+  width: 100%;
+  background: var(--green);
+  color: var(--dark);
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700; font-size: 14px;
+  letter-spacing: 2px; text-transform: uppercase;
+  padding: 14px; border: none; border-radius: 3px;
+  cursor: pointer; margin-top: 6px;
+  transition: background 0.2s, transform 0.2s;
+}
+.btn-send:hover { background: var(--green2); transform: translateY(-1px); }
+
+.btn-send-email {
+  width: 100%;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.12);
+  color: var(--white);
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700; font-size: 14px;
+  letter-spacing: 2px; text-transform: uppercase;
+  padding: 14px; border-radius: 3px;
+  cursor: pointer; margin-top: 10px;
+  transition: border-color 0.2s, color 0.2s;
+}
+.btn-send-email:hover { border-color: var(--green); color: var(--green); }
+
+.form-success {
+  display: none; text-align: center; padding: 28px;
+  color: var(--green);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 16px; font-weight: 700; letter-spacing: 2px;
+}
+
+.devis-aside { display: flex; flex-direction: column; gap: 20px; }
+
+.aside-card {
+  background: var(--dark2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--green);
+  border-radius: 6px; padding: 24px;
+}
+.aside-card-icon { font-size: 22px; margin-bottom: 10px; }
+.aside-card-title {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 14px; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.aside-card-text { font-size: 13px; color: var(--grey); line-height: 1.65; }
+.aside-card-text strong { color: var(--white); }
+
+/* ── CONTACT ── */
+#contact { background: var(--dark2); }
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px; margin-bottom: 40px;
+}
+
+.contact-card {
+  background: var(--dark3);
+  border: 1px solid var(--border);
+  border-radius: 6px; padding: 24px;
+  text-decoration: none; color: var(--white);
+  display: flex; flex-direction: column; gap: 10px;
+  transition: border-color 0.3s, transform 0.3s;
+  position: relative; overflow: hidden;
+}
+.contact-card::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--green), var(--green2));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.3s;
+}
+.contact-card:hover { border-color: rgba(0,176,80,0.25); transform: translateY(-3px); }
+.contact-card:hover::after { transform: scaleX(1); }
+
+.cc-icon {
+  width: 42px; height: 42px;
+  background: rgba(0,176,80,0.09);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+}
+.cc-type {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 3px; text-transform: uppercase; color: var(--green);
+}
+.cc-value {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 15px; font-weight: 700;
+}
+.cc-action { font-size: 11.5px; color: var(--grey); }
+
+.wa-banner {
+  background: linear-gradient(135deg, #25d366, #128c7e);
+  border-radius: 6px; padding: 28px 32px;
+  display: flex; align-items: center;
+  justify-content: space-between; flex-wrap: wrap; gap: 18px;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+.wa-banner:hover { opacity: 0.92; }
+.wa-left { display: flex; align-items: center; gap: 18px; }
+.wa-ico { font-size: 42px; }
+.wa-text h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 24px; letter-spacing: 2px; color: #fff;
+}
+.wa-text p { font-size: 13px; color: rgba(255,255,255,0.8); margin-top: 3px; }
+.wa-btn {
+  background: rgba(255,255,255,0.18);
+  color: #fff;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700; font-size: 13px;
+  letter-spacing: 2px; text-transform: uppercase;
+  padding: 12px 24px; border-radius: 4px; white-space: nowrap;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--dark);
+  border-top: 1px solid var(--border);
+  padding: 28px 5%;
+  display: flex; align-items: center;
+  justify-content: space-between; flex-wrap: wrap; gap: 14px;
+}
+.footer-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px; letter-spacing: 2px;
+}
+.footer-logo span { color: var(--green); }
+.footer-copy { font-size: 11.5px; color: var(--grey); }
+.footer-line {
+  width: 36px; height: 2px;
+  background: linear-gradient(90deg, var(--green), var(--green2));
+  border-radius: 2px;
+}
+
+/* ── MOBILE ── */
+@media (max-width: 768px) {
+  .nav-links { display: none; flex-direction: column; }
+  .nav-links.open {
+    display: flex; position: fixed;
+    top: 64px; left: 0; right: 0;
+    background: rgba(6,13,6,0.98);
+    backdrop-filter: blur(12px);
+    padding: 16px 5%;
+    border-bottom: 1px solid rgba(0,176,80,0.12);
+  }
+  .nav-links a { padding: 12px 0; border-bottom: 1px solid var(--border); display: block; }
+  .hamburger { display: flex; }
+
+  #about { grid-template-columns: 1fr; gap: 32px; padding: 60px 5%; }
+  .devis-wrap { grid-template-columns: 1fr; gap: 28px; }
+  .form-2col { grid-template-columns: 1fr; }
+
+  .expertise-grid { grid-template-columns: 1fr; }
+  .expertise-card.full { flex-direction: column; gap: 0; }
+  .expertise-card.full { grid-column: span 1; }
+
+  .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .g-item.wide { grid-column: span 2; height: 180px; }
+  .g-item { height: 150px; }
+
+  section { padding: 60px 5%; }
+  .hero-stats { gap: 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">Fleet<span>Tech</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#galerie">Galerie</a></li>
+    <li><a href="#devis">Devis</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-lines"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Solutions techniques globales · Madagascar</div>
+    <h1 class="hero-title">
+      Un seul appel,<br>
+      <span class="accent">toutes les solutions.</span>
+    </h1>
+    <p class="hero-sub">
+      Technicien polyvalent avec <strong>plus de 10 ans d'expérience</strong>, FleetTech Madagascar intervient sur vos usines, flottes, générateurs, hôtels et équipements agricoles — <strong>partout à Madagascar.</strong>
+    </p>
+    <div class="hero-btns">
+      <a href="#devis" class="btn-primary">🔩 Demander un devis</a>
+      <a href="#expertise" class="btn-secondary">Nos expertises →</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">10+</div>
+        <div class="stat-label">Ans d'expérience</div>
+      </div>
+      <div>
+        <div class="stat-num">5</div>
+        <div class="stat-label">Domaines d'expertise</div>
+      </div>
+      <div>
+        <div class="stat-num">7j/7</div>
+        <div class="stat-label">Disponible</div>
+      </div>
+      <div>
+        <div class="stat-num">🇲🇬</div>
+        <div class="stat-label">Tout Madagascar</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERTISE -->
+<section id="expertise">
+  <div class="section-eyebrow">Ce que nous faisons</div>
+  <h2 class="section-title">Nos 5 domaines d'expertise</h2>
+  <p class="section-desc">Une couverture technique complète pour les entreprises, hôtels, exploitations agricoles et particuliers de Madagascar.</p>
+
+  <div class="expertise-grid">
+    <div class="expertise-card full">
+      <div class="exp-num">01</div>
+      <div>
+        <span class="exp-icon">🏭</span>
+        <div class="exp-title">Usines & Zones Franches</div>
+        <div class="exp-desc">Maintenance préventive et curative d'équipements de production industrielle. Diagnostic de pannes, réglage de machines, interventions techniques en environnement industriel exigeant. Partenaire de confiance pour vos lignes de production.</div>
+      </div>
+    </div>
+
+    <div class="expertise-card">
+      <div class="exp-num">02</div>
+      <span class="exp-icon">🚗</span>
+      <div class="exp-title">Flottes & Véhicules</div>
+      <div class="exp-desc">Entretien, diagnostic et dépannage de véhicules légers, utilitaires et engins. Contrats de maintenance pour flottes d'entreprise, ONG et sociétés de transport.</div>
+    </div>
+
+    <div class="expertise-card">
+      <div class="exp-num">03</div>
+      <span class="exp-icon">⚡</span>
+      <div class="exp-title">Groupes électrogènes</div>
+      <div class="exp-desc">Maintenance, entretien et dépannage de générateurs et groupes électrogènes. Intervention rapide pour particuliers, entreprises et hôtels.</div>
+    </div>
+
+    <div class="expertise-card">
+      <div class="exp-num">04</div>
+      <span class="exp-icon">🏨</span>
+      <div class="exp-title">Hôtels & Lodges</div>
+      <div class="exp-desc">Technicien externalisé pour tous vos équipements hôteliers. Générateurs, climatisation, véhicules, cuisine industrielle — un seul interlocuteur technique.</div>
+    </div>
+
+    <div class="expertise-card">
+      <div class="exp-num">05</div>
+      <span class="exp-icon">🌾</span>
+      <div class="exp-title">Équipements agricoles</div>
+      <div class="exp-desc">Maintenance de motopompes, tracteurs et systèmes d'irrigation. Expertise terrain pour les exploitations mécanisées de Madagascar.</div>
+    </div>
+  </div>
+</section>
+
+<!-- À PROPOS -->
+<section id="about">
+  <div class="about-card">
+    <div class="about-avatar">👷</div>
+    <div class="about-name">FleetTech Madagascar</div>
+    <div class="about-role">Technicien Polyvalent · Antananarivo</div>
+    <p class="about-bio">
+      Technicien de terrain avec plus de 10 ans d'expérience. J'interviens avec rigueur, autonomie et réactivité sur tous types d'équipements industriels, automobiles et agricoles à Madagascar.
+    </p>
+    <div class="skills">
+      <span class="skill">Maintenance industrielle</span>
+      <span class="skill">Mécanique auto</span>
+      <span class="skill">Électricité</span>
+      <span class="skill">Logistique</span>
+      <span class="skill">Coordination terrain</span>
+    </div>
+    <div class="xp-box">
+      <div class="xp-num">10+</div>
+      <div class="xp-text">
+        <strong>Années d'expérience terrain</strong>
+        Maintenance préventive & curative, diagnostic de pannes, réglage de machines
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="section-eyebrow">Qui sommes-nous ?</div>
+    <h2 class="section-title">À propos</h2>
+    <p class="section-desc">Rigoureux, réactif et sérieux, nous mettons notre expertise technique au service des entreprises et particuliers de tout Madagascar.</p>
+    <ul class="about-list">
+      <li><strong>Maintenance préventive & curative</strong> d'équipements de production industrielle</li>
+      <li><strong>Diagnostic de pannes</strong> et réglage de machines en environnement industriel</li>
+      <li><strong>Formation en mécanique automobile</strong> et électricité industrielle</li>
+      <li><strong>Expérience en logistique</strong> et coordination terrain</li>
+      <li><strong>Interventions dans tout Madagascar</strong> — disponible 7j/7</li>
+
+    </ul>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section id="galerie">
+  <div class="gallery-header">
+    <div>
+      <div class="section-eyebrow">Nos interventions</div>
+      <h2 class="section-title">Galerie</h2>
+    </div>
+  </div>
+
+  <div class="gallery-grid">
+    <div class="g-item wide" style="height:200px">
+      <img src="Intervention.jpg" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="g-placeholder" style="display:none"><span class="ico">📸</span><span class="lbl">Intervention</span></div>
+      <div class="g-overlay"><span>Intervention terrain</span></div>
+    </div>
+    <div class="g-item" style="height:200px">
+      <img src="Intervention1.jpg" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="g-placeholder" style="display:none"><span class="ico">🔧</span><span class="lbl">Intervention</span></div>
+      <div class="g-overlay"><span>Dépannage</span></div>
+    </div>
+    <div class="g-item" style="height:200px">
+      <img src="Maintenance.jpg" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="g-placeholder" style="display:none"><span class="ico">⚙️</span><span class="lbl">Maintenance</span></div>
+      <div class="g-overlay"><span>Maintenance</span></div>
+    </div>
+    <div class="g-item" style="height:200px">
+      <img src="Maintenance1.jpg" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="g-placeholder" style="display:none"><span class="ico">🏭</span><span class="lbl">Maintenance</span></div>
+      <div class="g-overlay"><span>Maintenance industrielle</span></div>
+    </div>
+    <div class="g-item wide" style="height:200px">
+      <img src="Mecanique.jpg" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="g-placeholder" style="display:none"><span class="ico">🚗</span><span class="lbl">Mécanique</span></div>
+      <div class="g-overlay"><span>Mécanique</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- DEVIS -->
+<section id="devis">
+  <div class="section-eyebrow">Gratuit & sans engagement</div>
+  <h2 class="section-title">Demande de devis</h2>
+  <p class="section-desc">Décrivez votre besoin, nous vous répondons rapidement avec une estimation claire.</p>
+
+  <div class="devis-wrap">
+    <div class="devis-form">
+      <div id="formContent">
+        <div class="form-2col">
+          <div class="form-row">
+            <label>Votre nom</label>
+            <input type="text" id="nom" placeholder="Ex : Jean Rakoto">
+          </div>
+          <div class="form-row">
+            <label>Téléphone</label>
+            <input type="tel" id="tel" placeholder="+261 XX XX XXX XX">
+          </div>
+        </div>
+        <div class="form-row">
+          <label>Domaine d'intervention</label>
+          <select id="service">
+            <option value="">-- Choisir un domaine --</option>
+            <option>Usines & Zones Franches</option>
+            <option>Flottes & Véhicules</option>
+            <option>Groupes électrogènes</option>
+            <option>Hôtels & Lodges</option>
+            <option>Équipements agricoles</option>
+            <option>Autre</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>Description du problème</label>
+          <textarea id="desc" placeholder="Décrivez votre panne ou besoin technique..."></textarea>
+        </div>
+        <div class="form-row">
+          <label>Ville / Zone d'intervention</label>
+          <input type="text" id="zone" placeholder="Ex : Antananarivo, Toamasina...">
+        </div>
+        <button class="btn-send" onclick="sendDevis('whatsapp')">💬 Envoyer via WhatsApp</button>
+        <button class="btn-send-email" onclick="sendDevis('email')">✉️ Envoyer par Email</button>
+      </div>
+      <div class="form-success" id="formSuccess">
+        ✅ Demande envoyée !<br>
+        <span style="font-size:13px;font-weight:400;color:rgba(255,255,255,0.55)">Nous vous contactons rapidement.</span>
+      </div>
+    </div>
+
+    <div class="devis-aside">
+      <div class="aside-card">
+        <div class="aside-card-icon">⏱️</div>
+        <div class="aside-card-title">Réponse rapide</div>
+        <p class="aside-card-text">Toutes les demandes sont traitées <strong>dans la journée</strong>, 7 jours sur 7. Urgences en priorité.</p>
+      </div>
+      <div class="aside-card">
+        <div class="aside-card-icon">📍</div>
+        <div class="aside-card-title">Zone d'intervention</div>
+        <p class="aside-card-text">Interventions disponibles <strong>dans tout Madagascar</strong>.</p>
+      </div>
+      <div class="aside-card">
+        <div class="aside-card-icon">💼</div>
+        <div class="aside-card-title">Contrat mensuel</div>
+        <p class="aside-card-text">Profitez d'un <strong>suivi régulier</strong> avec un contrat de maintenance mensuel adapté à vos besoins.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-eyebrow">Parlons-nous</div>
+  <h2 class="section-title">Nous contacter</h2>
+  <p class="section-desc">Disponible par WhatsApp, téléphone, email ou Facebook. Réponse assurée dans la journée.</p>
+
+  <div class="contact-grid">
+    <a href="tel:+261344443989" class="contact-card">
+      <div class="cc-icon">📞</div>
+      <div class="cc-type">Téléphone</div>
+      <div class="cc-value">+261 34 44 439 89</div>
+      <div class="cc-action">Appeler directement →</div>
+    </a>
+    <a href="https://wa.me/261344443989" target="_blank" class="contact-card">
+      <div class="cc-icon">💬</div>
+      <div class="cc-type">WhatsApp</div>
+      <div class="cc-value">+261 34 44 439 89</div>
+      <div class="cc-action">Envoyer un message →</div>
+    </a>
+    <a href="mailto:herivonjy.gpc@gmail.com" class="contact-card">
+      <div class="cc-icon">✉️</div>
+      <div class="cc-type">Email</div>
+      <div class="cc-value">herivonjy.gpc@gmail.com</div>
+      <div class="cc-action">Envoyer un email →</div>
+    </a>
+    <a href="https://facebook.com/FleetTechMadagascar" target="_blank" class="contact-card">
+      <div class="cc-icon">📘</div>
+      <div class="cc-type">Facebook</div>
+      <div class="cc-value">FleetTech Madagascar</div>
+      <div class="cc-action">Visiter la page →</div>
+    </a>
+    <div class="contact-card" style="cursor:default">
+      <div class="cc-icon">📍</div>
+      <div class="cc-type">Localisation</div>
+      <div class="cc-value">Antananarivo</div>
+      <div class="cc-action">Madagascar</div>
+    </div>
+  </div>
+
+  <a href="https://wa.me/261344443989?text=Bonjour%20FleetTech%20Madagascar%2C%20je%20souhaite%20un%20devis%20pour%20une%20intervention%20technique." target="_blank" class="wa-banner">
+    <div class="wa-left">
+      <div class="wa-ico">💬</div>
+      <div class="wa-text">
+        <h3>Contacter sur WhatsApp</h3>
+        <p>Démarrez une conversation directement — réponse rapide garantie</p>
+      </div>
+    </div>
+    <div class="wa-btn">Démarrer →</div>
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Fleet<span>Tech</span></div>
+  <div class="footer-copy">© 2025 FleetTech Madagascar · Tous droits réservés</div>
+  <div class="footer-line"></div>
+</footer>
+
+<script>
+function toggleNav() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+});
+
+function sendDevis(canal) {
+  const nom = document.getElementById('nom').value.trim();
+  const tel = document.getElementById('tel').value.trim();
+  const service = document.getElementById('service').value;
+  const desc = document.getElementById('desc').value.trim();
+  const zone = document.getElementById('zone').value.trim();
+
+  if (!nom || !service || !desc) {
+    alert('Veuillez remplir au moins votre nom, le domaine et la description.');
+    return;
+  }
+
+  if (canal === 'whatsapp') {
+    const msg = `Bonjour FleetTech Madagascar !%0A%0A` +
+      `👤 *Nom* : ${nom}%0A` +
+      `📞 *Téléphone* : ${tel || 'Non précisé'}%0A` +
+      `🔧 *Domaine* : ${service}%0A` +
+      `📍 *Zone* : ${zone || 'Non précisée'}%0A%0A` +
+      `📝 *Description* :%0A${encodeURIComponent(desc)}`;
+    window.open(`https://wa.me/261344443989?text=${msg}`, '_blank');
+  } else {
+    const subject = encodeURIComponent(`Demande de devis – ${service}`);
+    const body = encodeURIComponent(
+      `Bonjour FleetTech Madagascar,\n\n` +
+      `Nom : ${nom}\n` +
+      `Téléphone : ${tel || 'Non précisé'}\n` +
+      `Domaine : ${service}\n` +
+      `Zone : ${zone || 'Non précisée'}\n\n` +
+      `Description :\n${desc}\n\nCordialement,\n${nom}`
+    );
+    window.open(`mailto:herivonjy.gpc@gmail.com?subject=${subject}&body=${body}`, '_blank');
+  }
+
+  document.getElementById('formContent').style.display = 'none';
+  document.getElementById('formSuccess').style.display = 'block';
+}
+
+// Animation au scroll
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.expertise-card, .contact-card, .aside-card, .about-card').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(16px)';
+  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  obs.observe(el);
+});
+</script>
+</body>
+</html>
